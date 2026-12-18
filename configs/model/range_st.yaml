@@ -1,0 +1,25 @@
+# RANGE-ST model parameters.
+n_top_genes: 3000
+reconstruction_weight: 10.0
+contrastive_weight: 1.0
+context_neighbors: 3
+spatial_radius: 400.0
+encoder_attention_activation: sigmoid
+random_walk_times: 100
+random_walk_length: 4
+graph_seed: 42
+use_two_hop_residual: true
+use_two_hop_visit_frequency: true
+use_two_hop_expression_similarity: true
+use_two_hop_distance_kernel: true
+two_hop_distance_sigma: null
+channel_mode: adaptive
+local_fusion_weight_mode: nodewise
+two_hop_gate_mode: nodewise
+channel_temperature: 1.0
+two_hop_gate_bias: -4.0
+channel_mixer_bias: [-2,2,-2]
+spatial_edge_topk: null
+spatial_edge_sim_scale: 0.0
+dropout: 0.0
+deterministic: true

@@ -1,0 +1,45 @@
+defaults:
+  - dataset: dlpfc
+  - model: range_st
+  - _self_
+
+experiment_name: range_st_dlpfc
+
+training:
+  seeds: [0]
+  epochs: 700
+  dim_output: 256
+  learning_rate: 0.001
+  weight_decay: 0
+  device: auto
+
+evaluation:
+  pca_components: 20
+  pca_seed: 42
+  mclust_seed: 2020
+  mclust_starts: 10
+  mclust_selection: stability
+  refinement: true
+  radius: 25
+
+artifacts:
+  # Dense decoder output can be large; ablation configs disable it except full.
+  save_reconstruction: true
+
+paths:
+  data_dir: ${oc.env:DLPFC_DATA_DIR,D:/BaiduNetdiskDownload/1.DLPFC}
+  output_dir: ${hydra:runtime.output_dir}
+  rscript: null
+  mclust_script: ${hydra:runtime.cwd}/mclust_cluster.R
+
+overwrite: false
+
+hydra:
+  job:
+    name: run_dlpfc
+    chdir: false
+  run:
+    dir: ${hydra.runtime.cwd}/results/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: ${hydra.runtime.cwd}/results/multirun/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}

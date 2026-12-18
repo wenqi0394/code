@@ -1,0 +1,16 @@
+samples:
+  - "151507"
+  - "151508"
+  - "151509"
+  - "151510"
+  - "151669"
+  - "151670"
+  - "151671"
+  - "151672"
+  - "151673"
+  - "151674"
+  - "151675"
+  - "151676"
+count_file: filtered_feature_bc_matrix.h5
+metadata_file: metadata.tsv
+label_column: layer_guess

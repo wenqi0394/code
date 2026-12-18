@@ -1,0 +1,69 @@
+defaults:
+  - _self_
+
+experiment_name: range_st_mouse_brain_anterior
+
+dataset:
+  name: mouse_brain_anterior
+  count_file: filtered_feature_bc_matrix.h5
+  metadata_file: metadata.tsv
+  label_column: ground_truth
+
+
+model:
+  n_top_genes: 3000
+  reconstruction_weight: 1.0
+  contrastive_weight: 1.0
+  context_neighbors: 6
+
+  spatial_radius: 400.0
+  random_walk_times: 100
+  random_walk_length: 3
+  graph_seed: 42
+  use_two_hop_residual: true
+  use_two_hop_distance_kernel: true
+  two_hop_distance_sigma: 200
+  channel_mode: adaptive
+  channel_mixer_bias: [0.0, 0.0, 0.0]
+  channel_temperature: 2.0
+  two_hop_gate_bias: -1.0
+  dropout: 0.2
+  deterministic: true
+
+training:
+  seeds: [0]
+  epochs: 700
+  dim_output: 300
+  learning_rate: 0.001
+  weight_decay: 0.0
+  device: auto
+
+evaluation:
+  pca_components: 20
+  pca_seed: 42
+  mclust_seed: 2020
+  mclust_starts: 10
+  mclust_selection: stability
+  refinement: true
+  radius: 25
+
+artifacts:
+  save_reconstruction: true
+
+paths:
+  data_dir: ${oc.env:MOUSE_BRAIN_ANTERIOR_DATA_DIR,D:/BaiduNetdiskDownload/2.Mouse_Brain_Anterior}
+  output_dir: ${hydra:runtime.output_dir}
+  rscript: null
+  mclust_script: ${hydra:runtime.cwd}/mclust_cluster.R
+
+overwrite: false
+
+hydra:
+  job:
+    name: run_mouse_brain_anterior
+    chdir: false
+  run:
+    dir: ${hydra.runtime.cwd}/results/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: ${hydra.runtime.cwd}/results/multirun/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}
